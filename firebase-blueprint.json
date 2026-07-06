@@ -1,0 +1,100 @@
+{
+  "entities": {
+    "storeInfo": {
+      "title": "Store Info",
+      "description": "Store settings and details",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string" },
+        "alternateName": { "type": "string" },
+        "arabicName": { "type": "string" },
+        "phone": { "type": "string" },
+        "whatsappNumber": { "type": "string" },
+        "address": { "type": "string" },
+        "plusCode": { "type": "string" },
+        "city": { "type": "string" },
+        "country": { "type": "string" },
+        "deliveryFee": { "type": "number" },
+        "cities": {
+          "type": "array"
+        },
+        "instagram": { "type": "string" },
+        "adminPassword": { "type": "string" }
+      },
+      "required": ["name", "phone", "whatsappNumber", "address", "city", "country"]
+    },
+    "product": {
+      "title": "Product",
+      "description": "A modest fashion product item",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "arabicName": { "type": "string" },
+        "price": { "type": "number" },
+        "description": { "type": "string" },
+        "arabicDescription": { "type": "string" },
+        "category": { "type": "string" },
+        "image": { "type": "string" },
+        "images": { "type": "array" },
+        "colors": { "type": "array" },
+        "sizes": { "type": "array" },
+        "details": { "type": "array" },
+        "arabicDetails": { "type": "array" },
+        "isBestSeller": { "type": "boolean" },
+        "isNewArrival": { "type": "boolean" }
+      },
+      "required": ["id", "name", "price", "category", "image"]
+    },
+    "review": {
+      "title": "Review",
+      "description": "Customer review/testimonial",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "name": { "type": "string" },
+        "city": { "type": "string" },
+        "rating": { "type": "number" },
+        "comment": { "type": "string" },
+        "arabicComment": { "type": "string" },
+        "date": { "type": "string" },
+        "verified": { "type": "boolean" }
+      },
+      "required": ["id", "name", "rating", "comment", "date"]
+    },
+    "order": {
+      "title": "Order",
+      "description": "Customer order details",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "date": { "type": "string" },
+        "items": { "type": "array" },
+        "total": { "type": "number" },
+        "status": { "type": "string" },
+        "customer": { "type": "object" },
+        "shippingCity": { "type": "string" },
+        "shippingCost": { "type": "number" }
+      },
+      "required": ["id", "date", "items", "total", "status", "customer"]
+    }
+  },
+  "firestore": {
+    "settings/storeInfo": {
+      "schema": { "$ref": "#/entities/storeInfo" },
+      "description": "General settings and details about the boutique"
+    },
+    "products/{productId}": {
+      "schema": { "$ref": "#/entities/product" },
+      "description": "Modest fashion products collection"
+    },
+    "reviews/{reviewId}": {
+      "schema": { "$ref": "#/entities/review" },
+      "description": "User reviews and feedback"
+    },
+    "orders/{orderId}": {
+      "schema": { "$ref": "#/entities/order" },
+      "description": "Customer orders collection"
+    }
+  }
+}

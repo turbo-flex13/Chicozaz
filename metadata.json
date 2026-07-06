@@ -1,0 +1,6 @@
+{
+  "name": "Chic&Zaz Boutique",
+  "description": "Official elegant online boutique for Chic&Zaz (شيكوزاز), a premium Moroccan modest fashion brand in Casablanca offering modern dresses, kaftans, and ribbed-knit matching sets.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
